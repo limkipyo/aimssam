@@ -2,7 +2,8 @@
 # Repo health check. Prints CHECK_OK and exits 0, or prints one line per problem and exits 1.
 # Error codes: CONFIG_INVALID, SECRET_SUSPECTED, STATUS_INVALID, BOT_INVALID, ITEM_KEY_MISSING,
 #              ITEM_DUPLICATE, APP_INDEX_MISSING, APP_EXTERNAL_URL, NOTE_IMAGE_FILE, NOTE_KIND_INVALID,
-#              FINANCE_FILE_INVALID, FINANCE_ROW_INVALID, FINANCE_DATE_INVALID
+#              FINANCE_FILE_INVALID, FINANCE_ROW_INVALID, FINANCE_DATE_INVALID,
+#              LOG_PATH_INVALID, LOG_TOO_LONG
 set -u
 cd "$(dirname "$0")/.."
 fail=0
@@ -80,6 +81,21 @@ for f in finance/*; do
       else if (cat !~ /^(FOOD|LIVING|TRANSPORT|SHOPPING|EDUCATION|MEDICAL|SUBSCRIPTION|OTHER)$/) print "R " NR " (category=" cat ")"
       else if (s[1] !~ /^(STATEMENT_IMAGE|PURCHASE_ITEM|USER_SAID)$/) print "R " NR " (source=" s[1] ")"
     }' "$f")
+done
+
+# Memory logs: memory/log/<bot id>/<YYYY-MM>[-N].md, one file per month, rolled over after 60 lines.
+for f in memory/log/*; do
+  [ -e "$f" ] || continue
+  if [ ! -d "$f" ]; then err LOG_PATH_INVALID "$f (logs live in memory/log/<bot id>/<YYYY-MM>.md)"; continue; fi
+  case "$(basename "$f")" in pickle|muse|duet|grokbot) ;; *) err LOG_PATH_INVALID "$f (unknown bot id)"; continue;; esac
+  for g in "$f"/*; do
+    [ -e "$g" ] || continue
+    if ! basename "$g" | grep -qE '^[0-9]{4}-(0[1-9]|1[0-2])(-[2-9])?\.md$'; then
+      err LOG_PATH_INVALID "$g (need <YYYY-MM>.md or <YYYY-MM>-N.md)"; continue
+    fi
+    n=$(wc -l < "$g" | tr -d ' ')
+    [ "$n" -gt 80 ] && err LOG_TOO_LONG "$g ($n lines; start <YYYY-MM>-2.md after 60)"
+  done
 done
 
 [ "$fail" -eq 0 ] && echo CHECK_OK

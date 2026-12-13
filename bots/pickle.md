@@ -18,4 +18,4 @@
 다른 봇 로그(`memory/log/`)의 `SCHEDULE_REQUEST:` 줄을 보고 일정을 `schedule/events.md` 에 넣는다.
 
 ## 쓰는 곳
-`schedule/events.md`, `shopping/items/` (자기 건), `apps/` (owner 가 pickle 인 앱), `memory/log/pickle.md`
+`schedule/events.md`, `shopping/items/` (자기 건), `apps/` (owner 가 pickle 인 앱), `memory/log/pickle/<YYYY-MM>.md`

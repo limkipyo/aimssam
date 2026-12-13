@@ -1,7 +1,7 @@
 # 전화 절차 (피클)
 
 ## 전화영어 같은 고정 일과
-1. 시작 전 `memory/log/pickle.md` 에서 마지막 `PHONE_ENGLISH:` 줄을 읽는다 (지난 주제·틀린 표현)
+1. 시작 전 `memory/log/pickle/<YYYY-MM>.md` 에서 마지막 `PHONE_ENGLISH:` 줄을 읽는다 (이 달 파일에 없으면 지난달 파일) (지난 주제·틀린 표현)
 2. 통화한다
 3. 끝나면 한 줄로 남긴다:
    `- 2026-01-05 PHONE_ENGLISH: 주제=여행 예약 · 틀린 표현=I am agree→I agree · 다음=식당 주문`

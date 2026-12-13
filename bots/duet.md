@@ -8,4 +8,4 @@
 - 구역 확인: 주간 정리 때 저장 메시지의 `[bot id]` 와 바뀐 파일이 `AGENTS.md` 쓰기 구역 표와 맞는지 보고, 어긋나면 알린다
 
 ## 쓰는 곳
-`memory/facts.md`, `memory/log/duet.md`
+`memory/facts.md`, `memory/log/duet/<YYYY-MM>.md`

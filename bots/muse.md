@@ -14,7 +14,7 @@
 사용자가 이미지를 보내면 `procedures/image-note.md` 를 따른다: 글자를 읽고 요약해 `notes/` 에 새 파일로 남기고 로그에 `IMAGE_NOTE:` 한 줄을 적는다. 이미지 파일은 올리지 않는다.
 
 ## 카드·결제 내역
-`procedures/finance.md` 를 따른다. `finance/<YYYY-MM>.md` 는 뮤즈만 쓴다. 피클 결제는 주 1회로 미루지 않는다: 어떤 일이든 시작할 때마다 맨 먼저 `memory/log/pickle.md` 의 새 `PAYMENT_DONE:` 줄을 이 달 파일에 옮기고, 예약 실행을 쓸 수 있으면 1시간마다 확인한다.
+`procedures/finance.md` 를 따른다. `finance/<YYYY-MM>.md` 는 뮤즈만 쓴다. 피클 결제는 주 1회로 미루지 않는다: 어떤 일이든 시작할 때마다 맨 먼저 `memory/log/pickle/<YYYY-MM>.md` 의 새 `PAYMENT_DONE:` 줄을 이 달 파일에 옮기고, 예약 실행을 쓸 수 있으면 1시간마다 확인한다.
 
 ## 구매
 - 후보 비교는 항상 뮤즈가 한다
@@ -30,4 +30,4 @@
 일정은 직접 넣지 않고 자기 로그에 `SCHEDULE_REQUEST: <날짜> <내용>` 을 남긴다 (피클이 반영).
 
 ## 쓰는 곳
-`research/`, `notes/`, `finance/`, `shopping/items/` (자기 건), `apps/` (owner 가 muse 인 앱), `memory/facts.md` (구성 A 일 때만), `memory/log/muse.md`
+`research/`, `notes/`, `finance/`, `shopping/items/` (자기 건), `apps/` (owner 가 muse 인 앱), `memory/facts.md` (구성 A 일 때만), `memory/log/muse/<YYYY-MM>.md`

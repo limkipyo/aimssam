@@ -161,7 +161,7 @@
   <h2><span class="num">6</span>연결 확인하고 내 정보 알려 주기</h2>
   <h3>연결 확인 (쓰는 봇마다 보내요)</h3>
   <div class="prompt"><header><span>연결 확인 메시지</span><button class="copy" data-target="p-check">복사</button></header><pre id="p-check"></pre></div>
-  <p>깃허브 저장소의 <code>memory/log</code> 폴더를 열어, 쓰는 봇 이름의 파일마다 「연결 확인」 줄이 하나씩 생겼으면 성공이에요.</p>
+  <p>깃허브 저장소의 <code>memory/log</code> 폴더를 열어, 쓰는 봇 이름의 폴더마다 이 달 파일(예: <code>2026-01.md</code>)에 「연결 확인」 줄이 하나씩 생겼으면 성공이에요.</p>
   <h3>내 정보 알려 주기 (피클에 보내요)</h3>
   <p>대괄호 안을 내 내용으로 바꿔서 보내요. 카드번호·주민등록번호·비밀번호는 적지 않아요.</p>
   <div class="prompt"><header><span>내 정보 메시지</span><button class="copy" data-target="p-profile">복사</button></header><pre id="p-profile"></pre></div>
@@ -235,12 +235,12 @@ const PROMPTS = {
 - schedule/events.md
 - shopping/items/ 의 내가 만든 국내 구매 건
 - apps/ 중 README.md 의 owner 가 pickle 인 앱
-- memory/log/pickle.md
+- memory/log/pickle/<YYYY-MM>.md
 - memory/profile.md (내가 불러 준 내용을 받아 적을 때만)
 그 밖의 파일은 읽기만 한다.
 
 [매번 작업 종료 시]
-1. 새로 알게 된 사실·결정·통화 결과를 memory/log/pickle.md 맨 아래에 한 줄로 덧붙인다.
+1. 새로 알게 된 사실·결정·통화 결과를 memory/log/pickle/<YYYY-MM>.md 맨 아래에 한 줄로 덧붙인다.
    양식: - <YYYY-MM-DD> <종류>: <내용>
 2. 저장 메시지를 "[pickle] 구역: 한 줄 요약" 으로 써서 저장소에 올린다.
 
@@ -271,11 +271,11 @@ ${cfg === 'A' ? '- 내가 "주간 기억 정리" 라고 하면 procedures/memory
 - finance/
 - shopping/items/ 의 내가 만든 구매 건
 - apps/ 중 README.md 의 owner 가 muse 인 앱
-- ${cfg === 'A' ? 'memory/facts.md, ' : ''}memory/log/muse.md
+- ${cfg === 'A' ? 'memory/facts.md, ' : ''}memory/log/muse/<YYYY-MM>.md
 그 밖의 파일은 읽기만 한다.
 
 [매번 작업 종료 시]
-1. 새로 알게 된 사실·결정을 memory/log/muse.md 맨 아래에 한 줄로 덧붙인다.
+1. 새로 알게 된 사실·결정을 memory/log/muse/<YYYY-MM>.md 맨 아래에 한 줄로 덧붙인다.
    양식: - <YYYY-MM-DD> <종류>: <내용>
 2. bash scripts/check.sh 를 실행할 수 있으면 CHECK_OK 를 확인한다.
 3. 저장 메시지를 "[muse] 구역: 한 줄 요약" 으로 써서 저장소에 올린다.
@@ -298,10 +298,10 @@ ${COMMON_RULES}`,
   서로 어긋나는 기억은 고르지 말고 "확인 필요" 칸에 둘 다 적는다.
 - 검사: bash scripts/check.sh 를 돌릴 수 있으면 돌리고, 실패하면 어느 봇의 어떤 파일인지 나에게 알린다.
 
-[쓰는 곳] memory/facts.md, memory/log/duet.md. 그 밖의 파일은 읽기만 한다.
+[쓰는 곳] memory/facts.md, memory/log/duet/<YYYY-MM>.md. 그 밖의 파일은 읽기만 한다.
 
 [매번 작업 종료 시]
-1. memory/log/duet.md 맨 아래에 한 줄을 덧붙인다. 양식: - <YYYY-MM-DD> <종류>: <내용>
+1. memory/log/duet/<YYYY-MM>.md 맨 아래에 한 줄을 덧붙인다. 양식: - <YYYY-MM-DD> <종류>: <내용>
 2. 저장 메시지를 "[duet] 구역: 한 줄 요약" 으로 써서 저장소에 올린다.
 
 ${COMMON_RULES}`,
@@ -314,14 +314,14 @@ ${COMMON_RULES}`,
 저장소의 AGENTS.md → bots/grokbot.md → memory/profile.md → memory/facts.md 를 읽고, 내 선호와 지난 결정을 따른다.
 
 [매번 작업 종료 시]
-다른 봇도 알아야 할 사실·결정을 memory/log/grokbot.md 맨 아래에 한 줄로 덧붙여 저장소에 올린다.
+다른 봇도 알아야 할 사실·결정을 memory/log/grokbot/<YYYY-MM>.md 맨 아래에 한 줄로 덧붙여 저장소에 올린다.
 양식: - <YYYY-MM-DD> <종류>: <내용>   저장 메시지: "[grokbot] memory: 한 줄 요약"
 
 [다른 봇에게 부탁할 때] 내 로그에 남긴다.
 - 조사가 필요하면 "RESEARCH_REQUEST: <주제>" (뮤즈가 처리)
 - 일정을 넣어야 하면 "SCHEDULE_REQUEST: <날짜> <내용>" (피클이 처리)
 
-[쓰는 곳] memory/log/grokbot.md 하나뿐이다. 그 밖의 파일은 읽기만 한다.
+[쓰는 곳] memory/log/grokbot/<YYYY-MM>.md 하나뿐이다. 그 밖의 파일은 읽기만 한다.
 
 ${COMMON_RULES}`,
 
@@ -330,7 +330,7 @@ ${COMMON_RULES}`,
   'p-install': () => `https://github.com/${KIT_REPO} 의 INSTALL.md 를 읽고, 거기 적힌 순서대로 설치해 줘.`,
 
   'p-check': (r) => `공용 저장소 ${r} 의 AGENTS.md 와 네 bots/ 파일을 읽어 줘.
-그다음 네 로그 파일(memory/log/<네 bot id>.md) 맨 아래에 "- <오늘 날짜> FACT: 연결 확인" 한 줄을 덧붙여 저장소에 올려 줘.
+그다음 네 로그의 이 달 파일(memory/log/<네 bot id>/<YYYY-MM>.md · 없으면 AGENTS.md 에 적힌 첫 줄과 함께 새로 만든다) 맨 아래에 "- <오늘 날짜> FACT: 연결 확인" 한 줄을 덧붙여 저장소에 올려 줘.
 끝나면 네가 맡는 일과 쓸 수 있는 곳을 말해 줘.`,
 
   'p-profile': (r) => `내 정보를 불러 줄게. 공용 저장소 ${r} 의 memory/profile.md 표에 받아 적어서 올려 줘.
