@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>체크리스트</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; max-width: 480px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.3rem; }
+  form { display: flex; gap: 8px; }
+  input[type=text] { flex: 1; padding: 10px; font-size: 1rem; }
+  button { padding: 10px 14px; font-size: 1rem; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #8884; }
+  li.done span { text-decoration: line-through; opacity: .5; }
+  li span { flex: 1; }
+</style>
+</head>
+<body>
+<h1>체크리스트</h1>
+<form id="add">
+  <input type="text" id="text" placeholder="할 일 입력" aria-label="할 일" required>
+  <button>추가</button>
+</form>
+<ul id="list"></ul>
+<script>
+// Rename APP when copying this template; storage keys must start with "<app-name>:".
+const APP = 'template';
+const KEY = APP + ':items';
+let items = JSON.parse(localStorage.getItem(KEY) || '[]');
+
+function save() { localStorage.setItem(KEY, JSON.stringify(items)); }
+
+function render() {
+  const ul = document.getElementById('list');
+  ul.replaceChildren(...items.map((it, i) => {
+    const li = document.createElement('li');
+    if (it.done) li.className = 'done';
+    const box = document.createElement('input');
+    box.type = 'checkbox'; box.checked = it.done;
+    box.onchange = () => { it.done = box.checked; save(); render(); };
+    const span = document.createElement('span');
+    span.textContent = it.text; // textContent: user input is never parsed as HTML
+    const del = document.createElement('button');
+    del.textContent = '삭제';
+    del.onclick = () => { items.splice(i, 1); save(); render(); };
+    li.append(box, span, del);
+    return li;
+  }));
+}
+
+document.getElementById('add').onsubmit = (e) => {
+  e.preventDefault();
+  const input = document.getElementById('text');
+  items.push({ text: input.value.trim(), done: false });
+  input.value = '';
+  save(); render();
+};
+render();
+</script>
+</body>
+</html>
