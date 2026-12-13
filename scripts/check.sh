@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Repo health check. Prints CHECK_OK and exits 0, or prints one line per problem and exits 1.
 # Error codes: CONFIG_INVALID, SECRET_SUSPECTED, STATUS_INVALID, BOT_INVALID, ITEM_KEY_MISSING,
-#              ITEM_DUPLICATE, APP_INDEX_MISSING, APP_EXTERNAL_URL
+#              ITEM_DUPLICATE, APP_INDEX_MISSING, APP_EXTERNAL_URL, NOTE_IMAGE_FILE, NOTE_KIND_INVALID,
+#              FINANCE_FILE_INVALID, FINANCE_ROW_INVALID, FINANCE_DATE_INVALID
 set -u
 cd "$(dirname "$0")/.."
 fail=0
@@ -38,6 +39,47 @@ for d in apps/*/; do
   if grep -qE '(src|href)=["'"'"']https?://' "${d}index.html"; then
     err APP_EXTERNAL_URL "${d}index.html"
   fi
+done
+
+# 4) Image notes: text only (no image files), kind enum on line 2.
+for f in notes/*; do
+  [ -e "$f" ] || continue
+  case "$f" in
+    *.md) ;;
+    *) err NOTE_IMAGE_FILE "$f (notes/ holds .md text only)"; continue;;
+  esac
+  kind=$(sed -n 's/.*종류:[[:space:]]*\([A-Z]*\).*/\1/p' "$f" | head -n 1)
+  case "$kind" in NOTICE|RECEIPT|CARD|SCREEN|HANDWRITING|OTHER) ;;
+    *) err NOTE_KIND_INVALID "$f (종류='$kind')";; esac
+done
+
+# Finance: one file per month (YYYY-MM.md). Every table row (not just well-formed ones) must have
+# a YYYY-MM-DD payment date inside the file's month, numeric amount, a card, category/source enums.
+for f in finance/*; do
+  [ -e "$f" ] || continue
+  base=$(basename "$f")
+  case "$base" in
+    [0-9][0-9][0-9][0-9]-0[1-9].md|[0-9][0-9][0-9][0-9]-1[0-2].md) ;;
+    *) err FINANCE_FILE_INVALID "$f (need finance/YYYY-MM.md)"; continue;;
+  esac
+  while IFS= read -r bad; do
+    [ -z "$bad" ] && continue
+    case "$bad" in
+      D\ *) err FINANCE_DATE_INVALID "$f:${bad#D }";;
+      *)    err FINANCE_ROW_INVALID "$f:${bad#R }";;
+    esac
+  done < <(awk -F'|' -v month="${base%.md}" '/^\|/ {
+      d=$2; amt=$4; card=$5; cat=$6; src=$7
+      gsub(/^ +| +$/,"",d); gsub(/^ +| +$/,"",amt); gsub(/^ +| +$/,"",card)
+      gsub(/^ +| +$/,"",cat); gsub(/^ +| +$/,"",src); split(src,s," ")
+      if (d == "날짜" || d ~ /^:?-+:?$/) next
+      if (d !~ /^[0-9][0-9][0-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/) print "D " NR " (date=" d ", need YYYY-MM-DD)"
+      else if (substr(d,1,7) != month) print "D " NR " (date=" d " is not in month " month ")"
+      else if (amt !~ /^-?[0-9]+$/) print "R " NR " (amount=" amt ")"
+      else if (card == "") print "R " NR " (card is empty: write which card, or 미확인)"
+      else if (cat !~ /^(FOOD|LIVING|TRANSPORT|SHOPPING|EDUCATION|MEDICAL|SUBSCRIPTION|OTHER)$/) print "R " NR " (category=" cat ")"
+      else if (s[1] !~ /^(STATEMENT_IMAGE|PURCHASE_ITEM|USER_SAID)$/) print "R " NR " (source=" s[1] ")"
+    }' "$f")
 done
 
 [ "$fail" -eq 0 ] && echo CHECK_OK

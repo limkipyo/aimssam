@@ -14,12 +14,17 @@
 ## 기억 한 줄 양식
 `- <YYYY-MM-DD> <종류>: <내용>`
 
+- 맨 앞 날짜는 그 일이 일어난 날이다. 보통은 쓰는 날과 같다. 하루 이상 늦게 적으면 줄 끝에 `(기록 <쓴 날>)` 을 붙인다
+- 종류는 아래 표의 영문 값만 쓴다. 지난 줄에 한글 종류(`결정` 등)가 있으면 고치지 않고 가장 가까운 값(`DECISION`)으로 읽는다
+
 | 종류 | 뜻 |
 |---|---|
 | `FACT` | 사용자에 대해 새로 알게 된 사실 |
 | `DECISION` | 사용자가 정한 것 |
 | `PHONE_ENGLISH` / `PHONE_CALL` | 통화 결과 |
 | `APP_CREATED` | 미니앱 생성 |
+| `PAYMENT_DONE` | 결제 완료 (뮤즈가 `finance/` 로 옮긴다) |
+| `IMAGE_NOTE` | 이미지에서 읽은 내용 요약 (본문은 `notes/` 의 파일) |
 | `RESEARCH_REQUEST` / `SCHEDULE_REQUEST` / `APP_REQUEST` | 다른 봇에게 부탁 |
 | `RULE_PROPOSAL` | 규칙 변경 제안 |
 | `CONFLICT` | 다른 봇의 변경과 부딪힘 |
