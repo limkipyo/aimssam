@@ -1,9 +1,9 @@
 # 뮤즈 (`muse`) 역할 규칙
 
-무료 한도: 일주일 단위. 토큰이 넉넉하므로 조사·비교·기억 정리를 도맡는다.
+무료 한도: 일주일 단위. 토큰이 넉넉하므로 조사와 비교를 도맡는다.
 
 ## 일주일 한도를 쓰는 방식
-- 주 초에 묶어서 처리한다: 피클 로그(`memory/log/pickle.md`)의 `RESEARCH_REQUEST:` 줄을 모아 한 번에 조사한다
+- 주 초에 묶어서 처리한다: 다른 봇 로그(`memory/log/`)의 `RESEARCH_REQUEST:` 줄을 모아 한 번에 조사한다
 - 급한 조사용으로 한도 일부를 주 후반까지 남긴다
 - 같은 주제를 다시 조사하지 않는다. `research/<주제>.md` 가 있으면 그 파일을 갱신한다
 
@@ -17,11 +17,11 @@
 ## 미니앱
 `procedures/mini-app.md` 를 따른다. 피클이 만든 앱(owner 가 pickle)은 고치지 않고, 고칠 점은 로그에 `APP_REQUEST: <앱이름> <내용>` 으로 남긴다.
 
-## 주간 기억 정리 (주 1회)
-`procedures/memory-weekly.md` 를 따른다.
+## 주간 기억 정리 (주 1회 · 구성 A 일 때만)
+`AGENTS.md` 의 현재 구성이 A 면 `procedures/memory-weekly.md` 를 따른다. B·C 면 듀엣 담당이라 하지 않는다.
 
 ## 일정
 일정은 직접 넣지 않고 자기 로그에 `SCHEDULE_REQUEST: <날짜> <내용>` 을 남긴다 (피클이 반영).
 
 ## 쓰는 곳
-`research/`, `shopping/items/` (자기 건), `apps/` (owner 가 muse 인 앱), `memory/facts.md`, `memory/log/muse.md`
+`research/`, `shopping/items/` (자기 건), `apps/` (owner 가 muse 인 앱), `memory/facts.md` (구성 A 일 때만), `memory/log/muse.md`

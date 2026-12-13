@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>피클·뮤즈 공용 저장소 시작하기</title>
+<title>봇 공용 저장소 시작하기</title>
 <style>
   :root {
     --bg: #f6f5f1; --card: #ffffff; --ink: #1d1d1f; --sub: #5f6368; --line: #dedbd2;
@@ -47,28 +47,34 @@
   .scroll { overflow-x: auto; }
   th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { color: var(--sub); font-weight: 600; white-space: nowrap; }
-  .hidden { display: none; }
+  .hidden { display: none !important; }
+  fieldset.cfg { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 12px; }
+  fieldset.cfg legend { font-size: .9rem; color: var(--sub); padding: 0 6px; }
+  fieldset.cfg label { display: flex; gap: 8px; align-items: center; font-size: 1rem; color: var(--ink); margin: 6px 0; cursor: pointer; }
   footer { color: var(--sub); font-size: .88rem; margin-top: 24px; }
 </style>
 </head>
 <body>
 <main>
-<h1>피클·뮤즈 공용 저장소 시작하기</h1>
-<p class="lead">AI 봇 두 개(피클·뮤즈)가 같은 규칙을 따르고 같은 기억을 쌓게 만드는 묶음이에요. 아래 6단계를 순서대로 하면 끝나요. 20분쯤 걸려요.</p>
+<h1>봇 공용 저장소 시작하기</h1>
+<p class="lead">내가 쓰는 AI 봇들(피클·뮤즈·듀엣·그록봇)이 같은 규칙을 따르고 같은 기억을 쌓게 만드는 묶음이에요. 아래 6단계를 순서대로 하면 끝나요. 20분쯤 걸려요.</p>
 
 <section>
   <h2>이 묶음이 하는 일</h2>
   <div class="scroll"><table>
     <tr><th>봇</th><th>맡는 일</th><th>무료 한도</th></tr>
     <tr><td>피클</td><td>개인 일정, 전화(전화영어·예약), 국내 쇼핑, 미니앱</td><td>하루 단위</td></tr>
-    <tr><td>뮤즈</td><td>리서치, 구매 후보 비교, 해외 구매, 미니앱, 주간 기억 정리</td><td>일주일 단위</td></tr>
+    <tr data-cfg="A"><td>뮤즈</td><td>리서치, 구매 후보 비교, 해외 구매, 미니앱, 주간 기억 정리</td><td>일주일 단위</td></tr>
+    <tr data-cfg="BC"><td>뮤즈</td><td>리서치, 구매 후보 비교, 해외 구매, 미니앱</td><td>일주일 단위</td></tr>
+    <tr data-cfg="BC"><td>듀엣</td><td>컴퓨터 제어, 아침 브리핑, 주간 기억 정리, 검사</td><td>—</td></tr>
+    <tr data-cfg="C"><td>그록봇</td><td>자기 일을 하되 같은 규칙을 따르고 기억을 함께 써요</td><td>—</td></tr>
   </table></div>
   <ul>
-    <li><b>저장소</b>(깃허브에 있는 내 전용 폴더)에 규칙과 기억을 두고, 두 봇이 같이 읽고 써요.</li>
+    <li><b>저장소</b>(깃허브에 있는 내 전용 폴더)에 규칙과 기억을 두고, 봇들이 같이 읽고 써요.</li>
     <li>봇은 일이 끝날 때마다 기억을 한 줄씩 남기고, 다음에 그 기억을 읽고 시작해요.</li>
     <li>결제와 전화 예약 확정은 내가 승인해야만 하도록 규칙에 적혀 있어요.</li>
   </ul>
-  <p><b>준비물</b>: 깃허브(github.com) 계정, 피클 앱, 뮤즈 계정.</p>
+  <p><b>준비물</b>: 깃허브(github.com) 계정, 그리고 내가 쓰는 봇들.</p>
 </section>
 
 <section id="quick" class="hidden">
@@ -79,8 +85,15 @@
 </section>
 
 <section>
-  <h2><span class="num">1</span>내 정보 두 칸 적기</h2>
-  <p>여기에 적으면 아래 프롬프트에 자동으로 들어가요. 이 화면 밖으로는 전송되지 않아요.</p>
+  <h2><span class="num">1</span>내가 쓰는 봇 고르고 정보 적기</h2>
+  <fieldset class="cfg">
+    <legend>내가 쓰는 봇</legend>
+    <label><input type="radio" name="cfg" value="A" checked> 구성 A: 피클, 뮤즈</label>
+    <label><input type="radio" name="cfg" value="B"> 구성 B: 피클, 뮤즈, 듀엣</label>
+    <label><input type="radio" name="cfg" value="C"> 구성 C: 피클, 뮤즈, 듀엣, 그록봇</label>
+  </fieldset>
+  <p>고른 구성에 맞춰 아래 안내와 지침이 바뀌어요. 나중에 봇이 늘면 구성만 바꾸면 되고, 쌓인 기억은 그대로 남아요.</p>
+  <p>아래 두 칸은 지침에 자동으로 들어가요. 이 화면 밖으로는 전송되지 않아요.</p>
   <div class="fields">
     <div><label for="gh">깃허브 아이디</label><input type="text" id="gh" placeholder="예: honggildong" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
     <div><label for="repo">저장소 이름 (그대로 써도 돼요)</label><input type="text" id="repo" value="my-bot-kit" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
@@ -121,9 +134,9 @@
 </section>
 
 <section>
-  <h2><span class="num">4</span>피클·뮤즈에 깃허브 연결하기</h2>
+  <h2><span class="num">4</span>봇에 깃허브 연결하기</h2>
   <ol>
-    <li>피클 앱과 뮤즈에서 각각 설정의 연결(커넥터) 메뉴로 가서 <b>GitHub</b>를 연결해요.</li>
+    <li>쓰는 봇마다 설정의 연결(커넥터) 메뉴로 가서 <b>GitHub</b>를 연결해요.</li>
     <li>깃허브가 접근 범위를 물으면 <b>Only select repositories</b>를 고르고 <code class="v-repo"></code> 하나만 체크해요.</li>
     <li><b>Install</b> 또는 <b>Save</b>를 눌러요.</li>
   </ol>
@@ -135,13 +148,20 @@
   <p>각 봇의 「사용자 지침」(맞춤 지침·개인 설정) 칸에 아래 내용을 붙여 넣어요. 그런 칸이 없으면 새 대화의 첫 메시지로 보내고 「앞으로 계속 이렇게 해 줘」라고 덧붙여요.</p>
   <div class="prompt"><header><span>피클에 넣을 지침</span><button class="copy" data-target="p-pickle">복사</button></header><pre id="p-pickle"></pre></div>
   <div class="prompt"><header><span>뮤즈에 넣을 지침</span><button class="copy" data-target="p-muse">복사</button></header><pre id="p-muse"></pre></div>
+  <div class="prompt" data-cfg="BC"><header><span>듀엣에 넣을 지침</span><button class="copy" data-target="p-duet">복사</button></header><pre id="p-duet"></pre></div>
+  <div class="prompt" data-cfg="C"><header><span>그록봇에 넣을 지침</span><button class="copy" data-target="p-grokbot">복사</button></header><pre id="p-grokbot"></pre></div>
+  <div data-cfg="BC">
+    <h3>구성 알려 주기 (피클에 한 번만 보내요)</h3>
+    <p>저장소는 구성 A 로 시작해요. 아래를 보내면 피클이 구성 줄을 바꿔 줘요.</p>
+    <div class="prompt"><header><span>구성 바꾸기 메시지</span><button class="copy" data-target="p-config">복사</button></header><pre id="p-config"></pre></div>
+  </div>
 </section>
 
 <section>
   <h2><span class="num">6</span>연결 확인하고 내 정보 알려 주기</h2>
-  <h3>연결 확인 (피클·뮤즈에 각각 보내요)</h3>
+  <h3>연결 확인 (쓰는 봇마다 보내요)</h3>
   <div class="prompt"><header><span>연결 확인 메시지</span><button class="copy" data-target="p-check">복사</button></header><pre id="p-check"></pre></div>
-  <p>깃허브 저장소의 <code>memory/log</code> 폴더를 열어 <code>pickle.md</code> 와 <code>muse.md</code> 에 「연결 확인」 줄이 하나씩 생겼으면 성공이에요.</p>
+  <p>깃허브 저장소의 <code>memory/log</code> 폴더를 열어, 쓰는 봇 이름의 파일마다 「연결 확인」 줄이 하나씩 생겼으면 성공이에요.</p>
   <h3>내 정보 알려 주기 (피클에 보내요)</h3>
   <p>대괄호 안을 내 내용으로 바꿔서 보내요. 카드번호·주민등록번호·비밀번호는 적지 않아요.</p>
   <div class="prompt"><header><span>내 정보 메시지</span><button class="copy" data-target="p-profile">복사</button></header><pre id="p-profile"></pre></div>
@@ -157,7 +177,10 @@
     <tr><td>국내 쇼핑</td><td>피클</td><td>「뮤즈가 조사한 청소기 중 1번으로 구매 진행해 줘.」</td></tr>
     <tr><td>해외 구매</td><td>뮤즈</td><td>「이 제품 해외 직구로 구매 진행해 줘.」</td></tr>
     <tr><td>미니앱</td><td>피클 또는 뮤즈</td><td>「물 마신 횟수 기록하는 미니앱 만들어 줘.」</td></tr>
-    <tr><td>기억 정리</td><td>뮤즈</td><td>「주간 기억 정리 해 줘.」 (일주일에 한 번)</td></tr>
+    <tr data-cfg="A"><td>기억 정리</td><td>뮤즈</td><td>「주간 기억 정리 해 줘.」 (일주일에 한 번)</td></tr>
+    <tr data-cfg="BC"><td>기억 정리</td><td>듀엣</td><td>「주간 기억 정리 해 줘.」 (일주일에 한 번)</td></tr>
+    <tr data-cfg="BC"><td>아침 브리핑</td><td>듀엣</td><td>「오늘 브리핑 해 줘.」</td></tr>
+    <tr data-cfg="C"><td>기억 이어 쓰기</td><td>그록봇</td><td>평소처럼 일을 시키면 돼요. 내 선호를 읽고 시작하고, 끝나면 기억을 남겨요.</td></tr>
   </table></div>
   <ul>
     <li>구매는 봇이 물건·금액·배송지를 보여 주고 내 승인을 기다려요. 승인하기 전에는 결제하지 않아요.</li>
@@ -220,28 +243,28 @@ const PROMPTS = {
 
 ${COMMON_RULES}`,
 
-  'p-muse': (r) => `너의 bot id 는 muse 이다.
+  'p-muse': (r, cfg) => `너의 bot id 는 muse 이다.
 공용 저장소: ${r} (비공개 깃허브 저장소)
 이 지침과 저장소의 규칙이 다르면 저장소의 AGENTS.md 와 bots/muse.md 가 우선이다.
 
 [매번 작업 시작 전]
 1. 저장소의 최신 상태를 읽는다.
 2. AGENTS.md → bots/muse.md → memory/profile.md → memory/facts.md 순서로 읽는다.
-3. memory/log/pickle.md 에서 "RESEARCH_REQUEST:" 줄을 찾아 아직 처리하지 않은 주제를 모은다.
+3. memory/log/ 의 다른 봇 로그에서 "RESEARCH_REQUEST:" 줄을 찾아 아직 처리하지 않은 주제를 모은다.
 
-[맡는 일] 리서치, 구매 후보 비교, 해외 구매, 미니앱, 주간 기억 정리.
+[맡는 일] 리서치, 구매 후보 비교, 해외 구매, 미니앱${cfg === 'A' ? ', 주간 기억 정리' : ''}.
 - 조사는 묶어서 처리하고, 급한 조사용 한도를 주 후반까지 남긴다.
 - 주제 하나는 research/<주제>.md 파일 하나로 쓰고, 이미 있으면 갱신한다.
 - 출처 주소와 확인 날짜가 없는 내용은 적지 않는다 (procedures/research.md).
 - 국내 쇼핑 결제는 하지 않는다 (피클 담당). 후보 비교까지만 하고 구매 건의 bot 을 pickle 로 적는다.
 - 일정은 직접 넣지 않고 내 로그에 "SCHEDULE_REQUEST: <날짜> <내용>" 을 남긴다.
-- 내가 "주간 기억 정리" 라고 하면 procedures/memory-weekly.md 순서대로 한다.
+${cfg === 'A' ? '- 내가 "주간 기억 정리" 라고 하면 procedures/memory-weekly.md 순서대로 한다.' : '- 주간 기억 정리는 하지 않는다 (듀엣 담당).'}
 
 [쓰는 곳]
 - research/
 - shopping/items/ 의 내가 만든 구매 건
 - apps/ 중 README.md 의 owner 가 muse 인 앱
-- memory/facts.md, memory/log/muse.md
+- ${cfg === 'A' ? 'memory/facts.md, ' : ''}memory/log/muse.md
 그 밖의 파일은 읽기만 한다.
 
 [매번 작업 종료 시]
@@ -251,6 +274,51 @@ ${COMMON_RULES}`,
 3. 저장 메시지를 "[muse] 구역: 한 줄 요약" 으로 써서 저장소에 올린다.
 
 ${COMMON_RULES}`,
+
+  'p-duet': (r) => `너의 bot id 는 duet 이다.
+공용 저장소: ${r} (비공개 깃허브 저장소)
+이 지침과 저장소의 규칙이 다르면 저장소의 AGENTS.md 와 bots/duet.md 가 우선이다.
+
+[매번 작업 시작 전]
+1. 저장소의 최신 상태를 읽는다.
+2. AGENTS.md → bots/duet.md → memory/profile.md → memory/facts.md 순서로 읽는다.
+
+[맡는 일]
+- 컴퓨터 제어: 내가 시킨 작업을 컴퓨터에서 실행한다.
+- 아침 브리핑: schedule/events.md 의 오늘 일정, shopping/items/ 의 승인 대기(WAITING_APPROVAL) 건,
+  어제 각 봇 로그에 새로 붙은 줄을 요약한다.
+- 주간 기억 정리(주 1회): procedures/memory-weekly.md 순서대로 한다.
+  서로 어긋나는 기억은 고르지 말고 "확인 필요" 칸에 둘 다 적는다.
+- 검사: bash scripts/check.sh 를 돌릴 수 있으면 돌리고, 실패하면 어느 봇의 어떤 파일인지 나에게 알린다.
+
+[쓰는 곳] memory/facts.md, memory/log/duet.md. 그 밖의 파일은 읽기만 한다.
+
+[매번 작업 종료 시]
+1. memory/log/duet.md 맨 아래에 한 줄을 덧붙인다. 양식: - <YYYY-MM-DD> <종류>: <내용>
+2. 저장 메시지를 "[duet] 구역: 한 줄 요약" 으로 써서 저장소에 올린다.
+
+${COMMON_RULES}`,
+
+  'p-grokbot': (r) => `너의 bot id 는 grokbot 이다.
+공용 저장소: ${r} (비공개 깃허브 저장소)
+너는 내가 맡긴 네 일을 그대로 하되, 이 저장소의 규칙을 따르고 다른 봇들과 기억을 함께 쓴다.
+
+[매번 작업 시작 전]
+저장소의 AGENTS.md → bots/grokbot.md → memory/profile.md → memory/facts.md 를 읽고, 내 선호와 지난 결정을 따른다.
+
+[매번 작업 종료 시]
+다른 봇도 알아야 할 사실·결정을 memory/log/grokbot.md 맨 아래에 한 줄로 덧붙여 저장소에 올린다.
+양식: - <YYYY-MM-DD> <종류>: <내용>   저장 메시지: "[grokbot] memory: 한 줄 요약"
+
+[다른 봇에게 부탁할 때] 내 로그에 남긴다.
+- 조사가 필요하면 "RESEARCH_REQUEST: <주제>" (뮤즈가 처리)
+- 일정을 넣어야 하면 "SCHEDULE_REQUEST: <날짜> <내용>" (피클이 처리)
+
+[쓰는 곳] memory/log/grokbot.md 하나뿐이다. 그 밖의 파일은 읽기만 한다.
+
+${COMMON_RULES}`,
+
+  'p-config': (r, cfg) => `공용 저장소 ${r} 의 AGENTS.md 에서 "현재 구성: A" 줄을 "현재 구성: ${cfg}" 로 바꿔서 올려 줘. 그 줄만 바꾸고 다른 곳은 건드리지 마.`,
 
   'p-install': () => `https://github.com/${KIT_REPO} 의 INSTALL.md 를 읽고, 거기 적힌 순서대로 설치해 줘.`,
 
@@ -275,9 +343,18 @@ function repoPath() {
   return { full: gh + '/' + repo, repo };
 }
 
+function currentCfg() {
+  const el = document.querySelector('input[name=cfg]:checked');
+  return el ? el.value : 'A';
+}
+
 function render() {
   const { full, repo } = repoPath();
-  for (const id in PROMPTS) document.getElementById(id).textContent = PROMPTS[id](full);
+  const cfg = currentCfg();
+  for (const id in PROMPTS) document.getElementById(id).textContent = PROMPTS[id](full, cfg);
+  document.querySelectorAll('[data-cfg]').forEach((el) => {
+    el.classList.toggle('hidden', !el.dataset.cfg.includes(cfg));
+  });
   document.querySelectorAll('.v-repo').forEach((el) => { el.textContent = repo; });
 }
 
@@ -308,6 +385,10 @@ if (TEMPLATE_URL) {
   document.getElementById('step3').classList.add('hidden');
 }
 
+// A link like ...#cfg=B opens with that configuration preselected.
+const hashCfg = (location.hash.match(/cfg=([ABC])/) || [])[1];
+if (hashCfg) document.querySelector('input[name=cfg][value=' + hashCfg + ']').checked = true;
+document.querySelectorAll('input[name=cfg]').forEach((el) => el.addEventListener('change', render));
 document.getElementById('gh').addEventListener('input', render);
 document.getElementById('repo').addEventListener('input', render);
 render();

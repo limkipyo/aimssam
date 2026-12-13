@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 # Repo health check. Prints CHECK_OK and exits 0, or prints one line per problem and exits 1.
-# Error codes: SECRET_SUSPECTED, STATUS_INVALID, BOT_INVALID, ITEM_KEY_MISSING,
+# Error codes: CONFIG_INVALID, SECRET_SUSPECTED, STATUS_INVALID, BOT_INVALID, ITEM_KEY_MISSING,
 #              ITEM_DUPLICATE, APP_INDEX_MISSING, APP_EXTERNAL_URL
 set -u
 cd "$(dirname "$0")/.."
 fail=0
 err() { echo "$1: $2"; fail=1; }
+
+# 0) Config line: exactly one of A | B | C.
+grep -qE '^현재 구성: [ABC]$' AGENTS.md || err CONFIG_INVALID "AGENTS.md (need a line '현재 구성: A|B|C')"
 
 # 1) Secrets: card-like numbers (4x4 digits) and resident registration numbers.
 while IFS= read -r hit; do
